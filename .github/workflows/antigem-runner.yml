@@ -1,0 +1,25 @@
+name: AntiGem Cloud Runner
+
+on:
+  workflow_dispatch:
+    inputs:
+      task:
+        description: "Task name or command"
+        required: true
+        default: "render"
+
+jobs:
+  run-task:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Run task
+        run: |
+          echo "Running: ${{ github.event.inputs.task }}"
